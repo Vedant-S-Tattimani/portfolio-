@@ -2,6 +2,6 @@
   "name": "portfolie",
   "private": true,
   "scripts": {
-    "serve": "python -m http.server 4173 --directory rhit-folayaod.github.io"
+    "serve": "python -m http.server 4173 --directory Vedant-S-Tattimani.github.io"
   }
 }
