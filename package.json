@@ -1,0 +1,7 @@
+{
+  "name": "portfolie",
+  "private": true,
+  "scripts": {
+    "serve": "python -m http.server 4173 --directory rhit-folayaod.github.io"
+  }
+}
