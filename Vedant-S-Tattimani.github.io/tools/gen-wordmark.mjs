@@ -1,4 +1,4 @@
-// Builds assets/img/wordmark.svg: "TIMI FOLAYAN / PORTFOLIO" as extruded,
+// Builds assets/img/wordmark.svg: "VEDANT TATTIMANI / PORTFOLIO" as extruded,
 // cracked stone blocks. Glyphs are hand-drawn on a 7-row grid for this site.
 // Run: node tools/gen-wordmark.mjs
 import { writeFileSync } from "node:fs";
@@ -15,6 +15,9 @@ const G = {
   N: ["##...##", "###..##", "####.##", "##.####", "##..###", "##...##", "##...##"],
   P: ["#####.", "##..##", "##..##", "#####.", "##....", "##....", "##...."],
   R: ["#####.", "##..##", "##..##", "#####.", "##.##.", "##..##", "##..##"],
+  V: ["##....##", "##....##", ".##..##.", ".##..##.", "..####..", "..####..", "...##..."],
+  E: ["######", "##....", "##....", "#####.", "##....", "##....", "######"],
+  D: ["#####.", "##..##", "##..##", "##..##", "##..##", "##..##", "#####."],
 };
 
 let seed = 1027;
@@ -62,10 +65,10 @@ function lineSvg(text, unit, ox, oy) {
 }
 
 const U1 = 12, U2 = 8;
-const l1 = layout("TIMI FOLAYAN"), l2 = layout("PORTFOLIO");
+const l1 = layout("VEDANT TATTIMANI"), l2 = layout("PORTFOLIO");
 const pad = 6;
 const W = l1.cols * U1 + pad * 2;
-const top = lineSvg("TIMI FOLAYAN", U1, pad, pad);
+const top = lineSvg("VEDANT TATTIMANI", U1, pad, pad);
 const y2 = pad + 7 * U1 + top.depth + 10;
 const ox2 = Math.round((W - l2.cols * U2) / 2);
 const bot = lineSvg("PORTFOLIO", U2, ox2, y2);
@@ -73,7 +76,7 @@ const H = y2 + 7 * U2 + bot.depth + pad + 2;
 
 const join = (k) => top[k].join("") + bot[k].join("");
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" shape-rendering="crispEdges" role="img" aria-labelledby="wm-title">
-<title id="wm-title">Timi Folayan Portfolio</title>
+<title id="wm-title">Vedant Tattimani Portfolio</title>
 <defs><pattern id="stone" width="12" height="12" patternUnits="userSpaceOnUse">
 <rect width="12" height="12" fill="#cbc4bb"/><rect x="0" y="0" width="3" height="3" fill="#d9d3cb"/><rect x="6" y="2" width="3" height="3" fill="#bdb5ab"/><rect x="3" y="7" width="3" height="3" fill="#e0dad2"/><rect x="9" y="8" width="3" height="3" fill="#b4ab a1"/><rect x="8" y="5" width="2" height="2" fill="#d4cdc4"/><rect x="1" y="10" width="2" height="2" fill="#b9b0a6"/>
 </pattern></defs>

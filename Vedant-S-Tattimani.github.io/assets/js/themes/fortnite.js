@@ -3,7 +3,7 @@
 // Rarity colors stand for something real: project status, skill category.
 import { icon } from "../pixel.js";
 import { links, experience, projects, statusInfo, skills, about } from "../data.js";
-import { esc, ext, DISCLAIMER, contactLinks, linkAttrs, usedIn, setSubPath, noSource, groupStart, currentProjects, earlierProjects } from "../shared.js";
+import { esc, ext, DISCLAIMER, contactLinks, linkAttrs, setSubPath, noSource, groupStart, currentProjects, earlierProjects } from "../shared.js";
 
 const R = (p = "") => `#/fortnite${p ? `/${p}` : ""}`;
 const TABS = [
@@ -125,6 +125,13 @@ function wireShop(root) {
 }
 
 /* ---------- locker ---------- */
+const RESUME_ONLY_SKILLS = new Set(["C", "C++", "Python", "Java", "JavaScript", "HTML", "CSS"]);
+
+function verifiedProjectUses(skill) {
+  if (RESUME_ONLY_SKILLS.has(skill)) return [];
+  return projects.filter((p) => p.tags.includes(skill)).map((p) => p.name);
+}
+
 function lockerPage() {
   const rows = skills.map((c, i) => `<section class="f-locker-row"><h2 class="f-section">${esc(c.name)} ${rar(SKILL_RARITY[i])}</h2>
       <ul class="f-slots">${c.items.map((s) => `<li><button type="button" class="f-slot r-${SKILL_RARITY[i]}" aria-pressed="false">${esc(s)}</button></li>`).join("")}</ul></section>`).join("");
@@ -138,7 +145,7 @@ function wireLocker(root) {
     const b = e.target.closest(".f-slot");
     if (!b) return;
     root.querySelectorAll(".f-slot").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-    const name = b.textContent.trim(), uses = usedIn(name);
+    const name = b.textContent.trim(), uses = verifiedProjectUses(name);
     out.innerHTML = `<p class="f-eyebrow">Selected</p><h2>${esc(name)}</h2>${uses.length ? `<p>Used in</p><ul class="f-used">${uses.map((u) => `<li>${esc(u)}</li>`).join("")}</ul>` : "<p>On my resume, not tied to a project on this site.</p>"}`;
     if (matchMedia("(max-width: 900px)").matches) out.scrollIntoView({ block: "nearest" });
   });

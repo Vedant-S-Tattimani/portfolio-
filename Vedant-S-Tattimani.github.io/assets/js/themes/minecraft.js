@@ -87,7 +87,7 @@ function screen(id, title, body, foot) {
 function titleScreen() {
   return `<section class="screen screen-title" aria-labelledby="h-title">
     <header class="logo">
-      <h1 id="h-title" tabindex="-1"><img src="assets/img/wordmark.svg" width="948" height="178" alt="${esc(about.name)} Portfolio"></h1>
+      <h1 id="h-title" tabindex="-1"><img src="assets/img/wordmark.svg" width="1320" height="178" alt="${esc(about.name)} Portfolio"></h1>
       <p class="splash" aria-hidden="true">CSE @ KLS GIT!</p>
     </header>
     <nav class="menu" aria-label="Main menu">
